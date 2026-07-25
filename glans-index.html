@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLANS. — Nagelstudio Rotterdam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f1e7;
+    --cream-2:#efe4d1;
+    --ink:#1c1512;
+    --ink-2:#251c17;
+    --berry:#9b2743;
+    --berry-light:#c24a67;
+    --gold:#c9a227;
+    --text-dim:#cabcb0;
+    --text-ink-dim:#6b5d52;
+    --radius:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Inter', sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; line-height:1.08;}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--berry); outline-offset:3px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,241,231,0.9); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(28,21,18,0.1);
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
+  .brand{font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem; letter-spacing:0.01em;}
+  .brand span{color:var(--berry);}
+  nav ul{list-style:none; display:flex; gap:26px;}
+  nav a{text-decoration:none; font-size:0.92rem; color:var(--text-ink-dim);}
+  nav a:hover{color:var(--ink);}
+  .btn{
+    display:inline-block; font-weight:500; font-size:0.92rem;
+    padding:12px 24px; border-radius:var(--radius);
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:transform .15s, background .15s;
+  }
+  .btn-berry{background:var(--berry); color:#fdf3f0;}
+  .btn-berry:hover{background:var(--berry-light); transform:translateY(-1px);}
+  .btn-outline{border-color:var(--ink); color:var(--ink);}
+  .btn-outline:hover{background:rgba(28,21,18,0.06);}
+  .btn-whatsapp{background:#25543a; color:#eafaf0;}
+  .btn-whatsapp:hover{background:#2f6b49; transform:translateY(-1px);}
+  nav .nav-cta{display:none;}
+  @media(min-width:719px){ nav .nav-cta{display:inline-block;} }
+
+  .nav-toggle{
+    display:none; background:none; border:1px solid rgba(28,21,18,0.25);
+    border-radius:var(--radius); width:42px; height:38px;
+    align-items:center; justify-content:center; cursor:pointer;
+  }
+  .nav-toggle svg{width:20px; height:20px; color:var(--ink);}
+  @media(max-width:718px){
+    .nav-toggle{display:flex;}
+    nav ul{
+      position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
+      background:var(--cream); border-bottom:1px solid rgba(28,21,18,0.1);
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    nav.open ul{max-height:260px;}
+    nav ul li{border-top:1px solid rgba(28,21,18,0.08);}
+    nav ul li a, nav ul li .btn{display:block; padding:16px 28px; border-radius:0;}
+    nav .nav-cta{display:block;}
+  }
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  .float-wa{
+    position:fixed; right:20px; bottom:20px; z-index:60;
+    width:56px; height:56px; border-radius:50%;
+    background:#25543a; color:#eafaf0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25); transition:transform .15s;
+  }
+  .float-wa:hover{transform:scale(1.06);}
+  .float-wa svg{width:26px; height:26px;}
+
+  /* HERO */
+  .hero{position:relative; padding:100px 0 80px; overflow:hidden;}
+  .hero::before{
+    content:""; position:absolute; top:-120px; right:-120px; width:340px; height:340px;
+    border-radius:50%; background:radial-gradient(circle, rgba(155,39,67,0.16), transparent 70%);
+  }
+  .hero .wrap{position:relative; max-width:640px;}
+  .eyebrow{font-size:0.82rem; color:var(--berry); text-transform:uppercase; letter-spacing:0.14em; display:block; margin-bottom:16px; font-weight:500;}
+  .hero h1{font-size:clamp(2.6rem, 6vw, 4.2rem); margin-bottom:22px;}
+  .hero h1 em{font-style:italic; color:var(--berry);}
+  .hero p{font-size:1.08rem; color:var(--text-ink-dim); max-width:48ch; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+
+  section{scroll-margin-top:84px;}
+  .section-head{margin-bottom:42px;}
+  .section-head h2{font-size:clamp(1.8rem, 4vw, 2.5rem);}
+
+  /* SERVICES */
+  .services{padding:88px 0;}
+  .service-grid{display:grid; grid-template-columns:1fr; gap:18px;}
+  @media(min-width:700px){ .service-grid{grid-template-columns:repeat(2,1fr);} }
+  .service-card{
+    background:#fff; border:1px solid rgba(28,21,18,0.1); border-radius:var(--radius);
+    padding:26px; display:flex; justify-content:space-between; align-items:center; gap:16px;
+    transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--berry); transform:translateY(-3px);}
+  .service-card h3{font-size:1.1rem; margin-bottom:6px; font-weight:600;}
+  .service-card p{color:var(--text-ink-dim); font-size:0.86rem;}
+  .service-price{font-size:1.2rem; font-weight:600; color:var(--berry); white-space:nowrap;}
+
+  /* SWATCHES */
+  .swatches{background:var(--ink); padding:88px 0;}
+  .swatches .section-head .eyebrow{color:var(--gold);}
+  .swatches .section-head h2{color:var(--cream);}
+  .swatches .section-head p{color:var(--text-dim); max-width:52ch; margin-top:12px;}
+  .swatch-row{display:flex; flex-wrap:wrap; gap:22px; margin-top:38px;}
+  .swatch{display:flex; flex-direction:column; align-items:center; gap:10px; width:84px;}
+  .swatch-dot{
+    width:56px; height:56px; border-radius:50%;
+    border:3px solid rgba(247,241,231,0.15);
+    transition:transform .2s, border-color .2s;
+  }
+  .swatch:hover .swatch-dot{transform:scale(1.08); border-color:var(--gold);}
+  .swatch span{font-size:0.78rem; color:var(--text-dim); text-align:center;}
+
+  /* ABOUT */
+  .about{padding:88px 0;}
+  .about-grid{display:grid; grid-template-columns:1fr; gap:44px;}
+  @media(min-width:840px){ .about-grid{grid-template-columns:1fr 1fr; align-items:center;} }
+  .about p{color:var(--text-ink-dim); margin-bottom:16px; max-width:50ch;}
+  .stat-strip{display:flex; gap:0; border:1px solid rgba(28,21,18,0.12); border-radius:var(--radius); overflow:hidden;}
+  .stat-cell{flex:1; padding:26px 18px; text-align:center; border-right:1px solid rgba(28,21,18,0.12);}
+  .stat-cell:last-child{border-right:none;}
+  .stat-num{font-family:'Fraunces', serif; font-size:1.9rem; color:var(--berry); display:block;}
+  .stat-label{font-size:0.78rem; color:var(--text-ink-dim); margin-top:4px; display:block;}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--cream-2); padding:88px 0;}
+  .testi-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media(min-width:760px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+  .testi-card{background:#fff; border:1px solid rgba(28,21,18,0.1); border-radius:var(--radius); padding:26px;}
+  .testi-stars{color:var(--gold); font-size:0.9rem; margin-bottom:14px;}
+  .testi-card p{color:var(--text-ink-dim); font-size:0.94rem; margin-bottom:16px;}
+  .testi-name{font-size:0.85rem; font-weight:600;}
+
+  /* BOOKING */
+  .booking{padding:88px 0;}
+  .booking-grid{display:grid; grid-template-columns:1fr; gap:32px;}
+  @media(min-width:860px){ .booking-grid{grid-template-columns:1.2fr 0.8fr;} }
+  .embed-frame{
+    background:#fff; border:1px solid rgba(28,21,18,0.12); border-radius:12px;
+    min-height:320px; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:32px; color:var(--text-ink-dim);
+  }
+  .embed-frame .mono{font-size:0.8rem; margin-top:10px; opacity:0.7; font-family:monospace;}
+  .contact-card{background:var(--ink); color:var(--cream); border-radius:12px; padding:32px;}
+  .contact-card h3{color:var(--cream); font-size:1.3rem; margin-bottom:18px;}
+  .contact-line{display:flex; gap:12px; margin-bottom:14px; font-size:0.94rem; color:var(--text-dim);}
+  .contact-card .btn-whatsapp{width:100%; text-align:center; margin-top:14px;}
+
+  footer{background:var(--ink); padding:44px 0 32px;}
+  .foot-grid{display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; margin-bottom:28px;}
+  .foot-grid .brand{color:var(--cream); display:block; margin-bottom:8px;}
+  .foot-grid p{color:var(--text-dim); font-size:0.88rem;}
+  .foot-bottom{border-top:1px solid rgba(247,241,231,0.15); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.8rem; color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">GLANS<span>.</span></a>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#kleuren">Kleuren</a></li>
+        <li><a href="#over">Over ons</a></li>
+        <li><a href="#boeken">Boeken</a></li>
+        <li class="nav-cta"><a href="#boeken" class="btn btn-berry">Boek nu</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false" aria-controls="mainNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Nagelstudio · Rotterdam</span>
+    <h1>Nagels die precies <em>goed</em> zitten.</h1>
+    <p>Gellak, nail art en verzorgde handen — zonder haast, met oog voor detail. Boek in een paar tikken je volgende afspraak.</p>
+    <div class="hero-actions">
+      <a href="#boeken" class="btn btn-berry">Boek een afspraak</a>
+      <a href="https://wa.me/31600000000?text=Hoi%2C%20ik%20wil%20graag%20een%20afspraak%20maken%20bij%20GLANS" class="btn btn-outline">Appen via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="services reveal" id="diensten">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Diensten</span>
+      <h2>Wat we doen</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div><h3>Manicure</h3><p>Nagels vijlen, verzorgen en lakken</p></div>
+        <span class="service-price">€ 25</span>
+      </div>
+      <div class="service-card">
+        <div><h3>Gellak</h3><p>Langhoudende glans, 2-3 weken mooi</p></div>
+        <span class="service-price">€ 35</span>
+      </div>
+      <div class="service-card">
+        <div><h3>Pedicure</h3><p>Voeten verzorgen inclusief lak</p></div>
+        <span class="service-price">€ 30</span>
+      </div>
+      <div class="service-card">
+        <div><h3>Nail art (per nagel)</h3><p>Losse accenten of volledig ontwerp</p></div>
+        <span class="service-price">€ 2,50</span>
+      </div>
+      <div class="service-card">
+        <div><h3>Combi mani + pedi</h3><p>Handen en voeten in één afspraak</p></div>
+        <span class="service-price">€ 50</span>
+      </div>
+      <div class="service-card">
+        <div><h3>Bijvullen gellak</h3><p>Voor wie al klant is</p></div>
+        <span class="service-price">€ 28</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="swatches reveal" id="kleuren">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Kleuren</span>
+      <h2>Kies je tint</h2>
+      <p>Een greep uit onze meest gevraagde tinten — op de studio liggen er meer dan 40 klaar.</p>
+    </div>
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-dot" style="background:#9b2743"></div><span>Wijnrood</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#d9c3a3"></div><span>Nude</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#c24a67"></div><span>Roze</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#3f2e26"></div><span>Chocola</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#c9a227"></div><span>Goud</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#5a6b5a"></div><span>Salie</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#efe4d1"></div><span>Ivoor</span></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#2c2430"></div><span>Middernacht</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about reveal" id="over">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Over GLANS</span>
+      <h2>Vakwerk, geen lopende band.</h2>
+      <p>Bij GLANS nemen we de tijd die nodig is — geen twee klanten tegelijk, geen haastwerk. Elke afspraak begint met een kort gesprek over wat je nagels nodig hebben.</p>
+      <p>Onze klanten komen niet alleen voor de lak, maar voor het moment zelf: een half uurtje rust in een drukke week.</p>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-cell"><span class="stat-num">8</span><span class="stat-label">jaar ervaring</span></div>
+      <div class="stat-cell"><span class="stat-num">4.9</span><span class="stat-label">gemiddelde score</span></div>
+      <div class="stat-cell"><span class="stat-num">40+</span><span class="stat-label">kleuren op voorraad</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Klanten</span>
+      <h2>Wat ze zeggen</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Mijn gellak houdt het hier echt drie weken, ergens anders was het na een week al aan het afbladderen."</p>
+        <div class="testi-name">— Fleur R.</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Rustige sfeer, en ze denken echt mee over welke vorm bij je handen past."</p>
+        <div class="testi-name">— Amira T.</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Boeken via WhatsApp is zo makkelijk, en ze houden zich altijd aan de tijd."</p>
+        <div class="testi-name">— Nina D.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking reveal" id="boeken">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Reserveren</span>
+      <h2>Boek je plek</h2>
+    </div>
+    <div class="booking-grid">
+      <div class="embed-frame">
+        <div>
+          <strong>Agenda komt hier</strong>
+          <p style="margin-top:8px; max-width:36ch;">Plek voor een ingebedde kalender — bijvoorbeeld Google Agenda Afspraakschema's of Cal.com. Klant kiest dag en tijd, jij krijgt een melding.</p>
+          <span class="mono">&lt;!-- vervang door iframe van boekingswidget --&gt;</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Liever appen?</h3>
+        <div class="contact-line">📍 Straatnaam 8, Rotterdam</div>
+        <div class="contact-line">🕘 Di–Za, 10:00–18:00</div>
+        <div class="contact-line">📞 06 00 00 00 00</div>
+        <a href="https://wa.me/31600000000?text=Hoi%2C%20ik%20wil%20graag%20een%20afspraak%20maken%20bij%20GLANS" class="btn btn-whatsapp">Appen via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand">GLANS.</span>
+        <p>Nagelstudio voor Rotterdam.</p>
+      </div>
+      <div>
+        <p style="color:var(--text-dim)">Straatnaam 8, Rotterdam</p>
+        <p style="color:var(--text-dim)">Di–Za, 10:00–18:00</p>
+      </div>
+      <div>
+        <p><a href="https://wa.me/31600000000" style="text-decoration:underline; color:var(--text-dim)">WhatsApp</a></p>
+        <p><a href="#" style="text-decoration:underline; color:var(--text-dim)">Instagram</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 GLANS Nagelstudio</span>
+      <span>Demo-site — vervang teksten, foto's en gegevens vóór livegang</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/31600000000?text=Hoi%2C%20ik%20wil%20graag%20een%20afspraak%20maken%20bij%20GLANS" class="float-wa" aria-label="Appen via WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+  (function(){
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('mainNav');
+    if(toggle && nav){
+      toggle.addEventListener('click', function(){
+        var isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      nav.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click', function(){
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    var reveals = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window && reveals.length){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.15});
+      reveals.forEach(function(el){ io.observe(el); });
+    } else {
+      reveals.forEach(function(el){ el.classList.add('is-visible'); });
+    }
+  })();
+</script>
+
+</body>
+</html>
